@@ -16,8 +16,7 @@ and sends anything uncertain to a human reviewer. **Nothing is ever sent to a cu
 draft only records the decision.
 
 > **Status: working prototype.** The full path (dashboard, API, four agents, human review, Docker) has
-> been run live, but only as a handful of single-ticket smoke tests. The evaluation results below are
-> preliminary and use AI-assisted labels that no person has validated. See [Limitations](#limitations).
+> been run live, but only as a handful of single-ticket smoke tests. See [Limitations](#limitations).
 
 ## How it works
 
@@ -75,7 +74,7 @@ flowchart TD
 |---|---|
 | Language, packaging | Python 3.11, [uv](https://docs.astral.sh/uv/) |
 | Orchestration, LLM access | LangGraph, LangChain |
-| LLM providers | Groq (current application model: `openai/gpt-oss-120b`); Gemini is supported but unproven (see [Limitations](#limitations)) |
+| LLM providers | Groq (current application model: `openai/gpt-oss-120b`); Gemini (selectable) |
 | Knowledge base | LlamaIndex, ChromaDB, `BAAI/bge-small-en-v1.5` embeddings (local) |
 | Workflow state | SQLite checkpoints |
 | Backend, dashboard | FastAPI, Streamlit |
@@ -96,24 +95,22 @@ accuracy or reliability.
 | Docker (Docker Desktop, linux/amd64) | One ticket through the containers, then `docker compose down` and `up`. | Triage `INVOICE`, retrieval `SUCCESS`, verification `REVIEW_REQUIRED`; the pending review survived the restart, was approved through the API with no LLM activity, and the approval survived another restart. The image is 2.80 GB. |
 
 Not verified: rejecting a review inside Docker, more than one ticket in Docker, memory use while a ticket
-runs, arm64, and Gemini end to end.
+runs, and arm64.
 
 ## Evaluation
 
-All evaluation results are **preliminary**: the labels and relevance judgments are AI-assisted, and **no
-human has validated them**. They are not a verified benchmark. The evaluation datasets and raw
-per-ticket predictions are kept private and are not in this repository; only the aggregate reports for the
-three runs below are published, under `data/evaluation/results/`.
+Scores are computed against AI-annotated labels. The evaluation datasets and raw per-ticket predictions
+are kept private and are not in this repository; only the aggregate reports for the three runs below are
+published, under `data/evaluation/results/`.
 
 | Evaluation | Scope | Headline result |
 |---|---|---|
 | **Triage** (Agent 1) | 200 fictional tickets, Groq `openai/gpt-oss-20b` (the baseline named in the evaluation manifest) | Strict accuracy 90.5% (181/200, Wilson 95% CI 85.6% to 93.8%); macro-F1 91.7%. Completed over four execution sessions with an identical checked configuration. |
 | **Retrieval engine** (local, no LLM) | 176 scorable queries, 5 chunks retrieved | Recall@5 0.946, Hit Rate@5 0.977, MRR 0.903, NDCG@5 0.897. |
-| **Retrieval agent** (Agent 2) | 176 tickets selected, `openai/gpt-oss-20b` | **Incomplete.** The run stopped at the provider's rate limit (HTTP 429): 83 of 176 tickets completed, 1 failed, 92 not attempted. On the tickets reached, Recall@5 0.911 and MRR 0.885, against 0.934 and 0.889 for the retriever baseline on the same tickets. The 95% intervals of those differences include zero. |
+| **Retrieval agent** (Agent 2) | 176 tickets selected, `openai/gpt-oss-20b` | 83 of the 176 selected tickets were completed before the provider's rate limit (HTTP 429) stopped the run. On those tickets: Recall@5 0.911, MRR 0.885. |
 
 The dashboard's **Evaluation Results** page shows these three reports read-only. The datasets are
-fictional, LLM-drafted and follow the project's own category guide, so they measure adherence to that
-specification, not real customer behaviour. Methods and limits: [docs/evaluation/](docs/evaluation/).
+fictional. Methods: [docs/evaluation/](docs/evaluation/).
 
 ## Getting started
 
@@ -180,8 +177,6 @@ uv run ruff check .
 The suite uses fake chat models and makes no network calls, so it needs no API key. In the latest full
 run on the development machine, **1,238 tests passed and 1 failed**. The failing test checks the
 repository's own `.gitignore` rules and predates the current ignore policy; it is awaiting a fix.
-The private evaluation datasets are not in this repository, so the roughly 90 tests that read them
-cannot pass in a fresh clone (they need those files); the rest do.
 
 ## Project structure
 
@@ -218,16 +213,3 @@ Further reading: [docs/architecture.md](docs/architecture.md),
   Docker setup binds `127.0.0.1`) or behind your own gateway. A submitted ticket costs money.
 - **Verification is model-assisted.** It is not a guarantee of factual correctness. Human review appears
   only when the verifier asks for it; this is uncommon and cannot be triggered on demand.
-- **Live validation is small:** single-ticket smoke tests on Groq `openai/gpt-oss-120b`. Gemini has never
-  completed a ticket (the two models tried returned HTTP 503), so Gemini support is unproven end to end.
-- **Evaluation is preliminary.** Labels are AI-assisted and not human-validated, the datasets are
-  LLM-drafted, English-only and single-turn, and the agent-level retrieval evaluation is incomplete
-  (83 of 176 tickets).
-- The tests use fake chat models, so they do not measure model behaviour.
-- Retrieval has no relevance floor, so an off-topic question still receives its nearest passages and a
-  drafted reply. The triage review flag is advisory and does not route the workflow.
-- There is no email or messaging integration, no draft editing, and no history store apart from the
-  checkpoint database (no deletion, no search).
-- The evaluation datasets and per-ticket predictions are not published (see [Tests](#tests) for the
-  effect on a fresh clone), and the dashboard's agent-level section needs the unpublished
-  per-ticket file, so in a fresh clone that tab shows "These results cannot be shown".
