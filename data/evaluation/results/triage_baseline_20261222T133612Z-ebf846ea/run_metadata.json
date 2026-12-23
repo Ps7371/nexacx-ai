@@ -1,0 +1,302 @@
+{
+  "label": "PRELIMINARY BASELINE - AI-ANNOTATED TEST DATASET - NOT HUMAN-VALIDATED",
+  "run_id": "20261222T133612Z-ebf846ea",
+  "started_at_utc": "2026-12-22T13:36:12+00:00",
+  "finished_at_utc": "2026-12-22T13:48:31+00:00",
+  "evaluation_status": "complete",
+  "stop_reason": null,
+  "baseline_complete": true,
+  "prediction_schema_version": 1,
+  "tickets": {
+    "total": 200,
+    "attempted": 200,
+    "completed": 200,
+    "failed": 0,
+    "not_attempted": 0
+  },
+  "dataset": {
+    "version": "v1",
+    "test_file": "triage_test_v1.jsonl",
+    "test_sha256": "57913feec35af0e072fc74f0a8b6158188ad1377d328d62cdacca5a411e4aecc",
+    "records": 200,
+    "annotation_status_counts": {
+      "ai_reviewed": 200
+    },
+    "manifest_file": "triage_manifest_v1.json",
+    "manifest_sha256": "5aad71ea7c86966762cb2400009a6fb6059998021f6ae91178a789b4a2534160",
+    "manifest_frozen": false,
+    "human_validated": false
+  },
+  "model": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-20b",
+    "origin": "manifest baseline",
+    "is_manifest_baseline": true,
+    "api_key": "set"
+  },
+  "generation_settings": {
+    "temperature": 0.0,
+    "request_timeout_seconds": 30.0,
+    "provider_sdk_max_retries": 2,
+    "own_retries": 0,
+    "structured_output": "TriageResult, include_raw=True",
+    "requests_per_ticket": 1,
+    "pause_between_requests_seconds": 2.0,
+    "max_consecutive_failures": 10,
+    "agents_run": [
+      "triage"
+    ]
+  },
+  "inputs_to_model": "ticket message and customer_metadata only; no labels, slices or ids",
+  "triage_prompt_sha256": "f89f399a5f3c477b2e2fe4b56c5ed67ab4554e60751508432e79bf32398d9e28",
+  "environment": {
+    "python": "3.11.16",
+    "platform": "Windows",
+    "langchain_groq": "1.2.1",
+    "langchain_core": "1.9.5",
+    "pydantic": "2.14.4"
+  },
+  "rate_limit": null,
+  "limitations": [
+    "The labels are AI-reviewed, not human-validated; this is not a verified benchmark.",
+    "Single run at temperature 0; run-to-run variation has not been measured.",
+    "The test set must not be used to tune prompts or models (contamination rule).",
+    "The predictions come from 4 execution sessions with an identical, checked configuration; model-side variation between sessions has not been measured."
+  ],
+  "lineage": {
+    "resumed": true,
+    "disclosure": "These predictions were produced across 4 execution sessions (original run 20261220T152853Z-08d27cbe, then resume run(s) 20261220T172613Z-2b34e0d3, 20261220T174454Z-b5db6009, 20261222T133612Z-ebf846ea) with the same checked configuration. Completed predictions were carried over unchanged and not re-requested.",
+    "original_run_id": "20261220T152853Z-08d27cbe",
+    "source_run_id": "20261220T174454Z-b5db6009",
+    "resume_run_ids": [
+      "20261220T172613Z-2b34e0d3",
+      "20261220T174454Z-b5db6009",
+      "20261222T133612Z-ebf846ea"
+    ],
+    "original_completed_predictions": 100,
+    "preserved_completed_predictions": 108,
+    "queued_for_retry": 2,
+    "queued_previously_unattempted": 90,
+    "retried_tickets": 2,
+    "retried_ticket_ids": [
+      "EV-T-0109",
+      "EV-T-0110"
+    ],
+    "previously_unattempted_tickets": 90,
+    "previous_failures": [
+      {
+        "ticket_id": "EV-T-0109",
+        "error_type": "ModelError",
+        "error": "The LLM request failed (RateLimitError, HTTP 429)."
+      },
+      {
+        "ticket_id": "EV-T-0110",
+        "error_type": "ModelError",
+        "error": "The LLM request failed (RateLimitError, HTTP 429)."
+      }
+    ],
+    "final": {
+      "completed": 200,
+      "failed": 0,
+      "not_attempted": 0
+    },
+    "configuration_consistency": {
+      "all_blocking_checks_passed": true,
+      "checks": [
+        {
+          "name": "dataset_test_sha256",
+          "original": "57913feec35af0e072fc74f0a8b6158188ad1377d328d62cdacca5a411e4aecc",
+          "current": "57913feec35af0e072fc74f0a8b6158188ad1377d328d62cdacca5a411e4aecc",
+          "matches": true,
+          "blocking": true
+        },
+        {
+          "name": "manifest_sha256",
+          "original": "5aad71ea7c86966762cb2400009a6fb6059998021f6ae91178a789b4a2534160",
+          "current": "5aad71ea7c86966762cb2400009a6fb6059998021f6ae91178a789b4a2534160",
+          "matches": true,
+          "blocking": true
+        },
+        {
+          "name": "dataset_records",
+          "original": 200,
+          "current": 200,
+          "matches": true,
+          "blocking": true
+        },
+        {
+          "name": "provider",
+          "original": "groq",
+          "current": "groq",
+          "matches": true,
+          "blocking": true
+        },
+        {
+          "name": "model",
+          "original": "openai/gpt-oss-20b",
+          "current": "openai/gpt-oss-20b",
+          "matches": true,
+          "blocking": true
+        },
+        {
+          "name": "triage_prompt_sha256",
+          "original": "f89f399a5f3c477b2e2fe4b56c5ed67ab4554e60751508432e79bf32398d9e28",
+          "current": "f89f399a5f3c477b2e2fe4b56c5ed67ab4554e60751508432e79bf32398d9e28",
+          "matches": true,
+          "blocking": true
+        },
+        {
+          "name": "inputs_to_model",
+          "original": "ticket message and customer_metadata only; no labels, slices or ids",
+          "current": "ticket message and customer_metadata only; no labels, slices or ids",
+          "matches": true,
+          "blocking": true
+        },
+        {
+          "name": "generation_settings.temperature",
+          "original": 0.0,
+          "current": 0.0,
+          "matches": true,
+          "blocking": true
+        },
+        {
+          "name": "generation_settings.request_timeout_seconds",
+          "original": 30.0,
+          "current": 30.0,
+          "matches": true,
+          "blocking": true
+        },
+        {
+          "name": "generation_settings.provider_sdk_max_retries",
+          "original": 2,
+          "current": 2,
+          "matches": true,
+          "blocking": true
+        },
+        {
+          "name": "generation_settings.own_retries",
+          "original": 0,
+          "current": 0,
+          "matches": true,
+          "blocking": true
+        },
+        {
+          "name": "generation_settings.structured_output",
+          "original": "TriageResult, include_raw=True",
+          "current": "TriageResult, include_raw=True",
+          "matches": true,
+          "blocking": true
+        },
+        {
+          "name": "generation_settings.requests_per_ticket",
+          "original": 1,
+          "current": 1,
+          "matches": true,
+          "blocking": true
+        },
+        {
+          "name": "generation_settings.agents_run",
+          "original": [
+            "triage"
+          ],
+          "current": [
+            "triage"
+          ],
+          "matches": true,
+          "blocking": true
+        },
+        {
+          "name": "prediction_schema_version",
+          "original": 1,
+          "current": 1,
+          "matches": true,
+          "blocking": true
+        },
+        {
+          "name": "generation_settings.pause_between_requests_seconds",
+          "original": 2.0,
+          "current": 2.0,
+          "matches": true,
+          "blocking": false
+        },
+        {
+          "name": "generation_settings.max_consecutive_failures",
+          "original": 10,
+          "current": 10,
+          "matches": true,
+          "blocking": false
+        }
+      ]
+    },
+    "sessions": [
+      {
+        "run_id": "20261220T152853Z-08d27cbe",
+        "started_at_utc": "2026-12-20T15:28:53+00:00",
+        "finished_at_utc": "2026-12-20T15:42:39+00:00",
+        "evaluation_status": "aborted",
+        "stop_reason": "10 consecutive failed tickets",
+        "requests_sent_in_session": 110,
+        "completed_in_session": 100,
+        "failed_in_session": 10,
+        "rate_limit": null
+      },
+      {
+        "run_id": "20261220T172613Z-2b34e0d3",
+        "started_at_utc": "2026-12-20T17:26:13+00:00",
+        "finished_at_utc": "2026-12-20T17:26:31+00:00",
+        "evaluation_status": "rate_limited",
+        "stop_reason": "provider rate limit (HTTP 429) at EV-T-0108; stopped without further requests",
+        "requests_sent_in_session": 8,
+        "completed_in_session": 7,
+        "failed_in_session": 1,
+        "rate_limit": {
+          "ticket_id": "EV-T-0108",
+          "observed_at_utc": "2026-12-20T17:26:31+00:00",
+          "http_status": 429,
+          "retry_after_seconds": 864.0,
+          "reset_requests": "24h0m0s",
+          "reset_tokens": null,
+          "remaining_requests": 0,
+          "remaining_tokens": null,
+          "limit_kind": "RPD",
+          "retry_hint_in_message": "14m24s",
+          "note": "Values are copied as the provider reported them. The quota reset time is not assumed; resume only after the quota has recovered."
+        }
+      },
+      {
+        "run_id": "20261220T174454Z-b5db6009",
+        "started_at_utc": "2026-12-20T17:44:54+00:00",
+        "finished_at_utc": "2026-12-20T17:44:56+00:00",
+        "evaluation_status": "rate_limited",
+        "stop_reason": "provider rate limit (HTTP 429) at EV-T-0109; stopped without further requests",
+        "requests_sent_in_session": 2,
+        "completed_in_session": 1,
+        "failed_in_session": 1,
+        "rate_limit": {
+          "ticket_id": "EV-T-0109",
+          "observed_at_utc": "2026-12-20T17:44:56+00:00",
+          "http_status": 429,
+          "retry_after_seconds": 864.0,
+          "reset_requests": "24h0m0s",
+          "reset_tokens": null,
+          "remaining_requests": 0,
+          "remaining_tokens": null,
+          "limit_kind": "RPD",
+          "retry_hint_in_message": "14m24s",
+          "note": "Values are copied as the provider reported them. The quota reset time is not assumed; resume only after the quota has recovered."
+        }
+      },
+      {
+        "run_id": "20261222T133612Z-ebf846ea",
+        "started_at_utc": "2026-12-22T13:36:12+00:00",
+        "finished_at_utc": "2026-12-22T13:48:31+00:00",
+        "evaluation_status": "complete",
+        "stop_reason": null,
+        "requests_sent_in_session": 92,
+        "completed_in_session": 92,
+        "failed_in_session": 0,
+        "rate_limit": null
+      }
+    ]
+  }
+}

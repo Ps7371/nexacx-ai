@@ -1,0 +1,44 @@
+# Secrets and local environment: never part of an image.
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+.venv/
+venv/
+
+# Caches and bytecode (**/ so that nested src/ and frontend/ caches are excluded too)
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Runtime state (mounted as volumes instead)
+data/vector_db/
+data/checkpoints/
+data/models/
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.db
+
+# Development-only data and material (evaluation runs, datasets, demo output, reviews)
+data/evaluation/
+data/raw/
+data/processed/
+examples/
+docs/
+tests/
+*.docx
+*.pdf
+
+# Editors, OS, VCS
+.git/
+.gitignore
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

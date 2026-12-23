@@ -1,0 +1,684 @@
+{
+  "label": "PRELIMINARY BASELINE - AI-ANNOTATED TEST DATASET - NOT HUMAN-VALIDATED",
+  "tickets": {
+    "total": 200,
+    "attempted": 200,
+    "completed": 200,
+    "failed": 0,
+    "not_attempted": 0
+  },
+  "headline_end_to_end": {
+    "definition": "strict accuracy over ALL tickets; failed and not-attempted count as wrong",
+    "n": 200,
+    "correct": 181,
+    "accuracy": 0.905,
+    "ci95": [
+      0.8564,
+      0.9383
+    ],
+    "macro_precision": 0.9152,
+    "macro_recall": 0.924,
+    "macro_f1": 0.917,
+    "labels_with_support": 11,
+    "lenient_accuracy": 0.95,
+    "lenient_note": "secondary: also accepts a record's acceptable_alternates",
+    "macro_f1_bootstrap_ci95": [
+      0.8767,
+      0.9503
+    ]
+  },
+  "per_class_end_to_end": {
+    "ACCOUNT": {
+      "precision": 0.8235,
+      "recall": 1.0,
+      "f1": 0.9032,
+      "support": 14,
+      "predicted": 17,
+      "true_positives": 14
+    },
+    "CANCELLATION_FEE": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 17,
+      "predicted": 17,
+      "true_positives": 17
+    },
+    "DELIVERY": {
+      "precision": 0.8636,
+      "recall": 0.95,
+      "f1": 0.9048,
+      "support": 20,
+      "predicted": 22,
+      "true_positives": 19
+    },
+    "FEEDBACK": {
+      "precision": 1.0,
+      "recall": 0.8571,
+      "f1": 0.9231,
+      "support": 14,
+      "predicted": 12,
+      "true_positives": 12
+    },
+    "INVOICE": {
+      "precision": 1.0,
+      "recall": 0.9333,
+      "f1": 0.9655,
+      "support": 15,
+      "predicted": 14,
+      "true_positives": 14
+    },
+    "NEWSLETTER": {
+      "precision": 0.9231,
+      "recall": 1.0,
+      "f1": 0.96,
+      "support": 12,
+      "predicted": 13,
+      "true_positives": 12
+    },
+    "ORDER": {
+      "precision": 0.9,
+      "recall": 1.0,
+      "f1": 0.9474,
+      "support": 18,
+      "predicted": 20,
+      "true_positives": 18
+    },
+    "PAYMENT": {
+      "precision": 0.9524,
+      "recall": 0.9091,
+      "f1": 0.9302,
+      "support": 22,
+      "predicted": 21,
+      "true_positives": 20
+    },
+    "REFUND": {
+      "precision": 0.9167,
+      "recall": 0.9565,
+      "f1": 0.9362,
+      "support": 23,
+      "predicted": 24,
+      "true_positives": 22
+    },
+    "SHIPPING_ADDRESS": {
+      "precision": 0.9375,
+      "recall": 0.9375,
+      "f1": 0.9375,
+      "support": 16,
+      "predicted": 16,
+      "true_positives": 15
+    },
+    "UNKNOWN": {
+      "precision": 0.75,
+      "recall": 0.6207,
+      "f1": 0.6792,
+      "support": 29,
+      "predicted": 24,
+      "true_positives": 18
+    }
+  },
+  "confusion_matrix_end_to_end": {
+    "rows": "gold category",
+    "columns": [
+      "ACCOUNT",
+      "CANCELLATION_FEE",
+      "DELIVERY",
+      "FEEDBACK",
+      "INVOICE",
+      "NEWSLETTER",
+      "ORDER",
+      "PAYMENT",
+      "REFUND",
+      "SHIPPING_ADDRESS",
+      "UNKNOWN",
+      "__FAILED__"
+    ],
+    "note": "__FAILED__ = no usable prediction (failed or not attempted)",
+    "matrix": {
+      "ACCOUNT": {
+        "ACCOUNT": 14,
+        "CANCELLATION_FEE": 0,
+        "DELIVERY": 0,
+        "FEEDBACK": 0,
+        "INVOICE": 0,
+        "NEWSLETTER": 0,
+        "ORDER": 0,
+        "PAYMENT": 0,
+        "REFUND": 0,
+        "SHIPPING_ADDRESS": 0,
+        "UNKNOWN": 0,
+        "__FAILED__": 0
+      },
+      "CANCELLATION_FEE": {
+        "ACCOUNT": 0,
+        "CANCELLATION_FEE": 17,
+        "DELIVERY": 0,
+        "FEEDBACK": 0,
+        "INVOICE": 0,
+        "NEWSLETTER": 0,
+        "ORDER": 0,
+        "PAYMENT": 0,
+        "REFUND": 0,
+        "SHIPPING_ADDRESS": 0,
+        "UNKNOWN": 0,
+        "__FAILED__": 0
+      },
+      "DELIVERY": {
+        "ACCOUNT": 0,
+        "CANCELLATION_FEE": 0,
+        "DELIVERY": 19,
+        "FEEDBACK": 0,
+        "INVOICE": 0,
+        "NEWSLETTER": 0,
+        "ORDER": 0,
+        "PAYMENT": 0,
+        "REFUND": 0,
+        "SHIPPING_ADDRESS": 0,
+        "UNKNOWN": 1,
+        "__FAILED__": 0
+      },
+      "FEEDBACK": {
+        "ACCOUNT": 0,
+        "CANCELLATION_FEE": 0,
+        "DELIVERY": 1,
+        "FEEDBACK": 12,
+        "INVOICE": 0,
+        "NEWSLETTER": 0,
+        "ORDER": 0,
+        "PAYMENT": 0,
+        "REFUND": 0,
+        "SHIPPING_ADDRESS": 0,
+        "UNKNOWN": 1,
+        "__FAILED__": 0
+      },
+      "INVOICE": {
+        "ACCOUNT": 0,
+        "CANCELLATION_FEE": 0,
+        "DELIVERY": 0,
+        "FEEDBACK": 0,
+        "INVOICE": 14,
+        "NEWSLETTER": 0,
+        "ORDER": 0,
+        "PAYMENT": 0,
+        "REFUND": 0,
+        "SHIPPING_ADDRESS": 0,
+        "UNKNOWN": 1,
+        "__FAILED__": 0
+      },
+      "NEWSLETTER": {
+        "ACCOUNT": 0,
+        "CANCELLATION_FEE": 0,
+        "DELIVERY": 0,
+        "FEEDBACK": 0,
+        "INVOICE": 0,
+        "NEWSLETTER": 12,
+        "ORDER": 0,
+        "PAYMENT": 0,
+        "REFUND": 0,
+        "SHIPPING_ADDRESS": 0,
+        "UNKNOWN": 0,
+        "__FAILED__": 0
+      },
+      "ORDER": {
+        "ACCOUNT": 0,
+        "CANCELLATION_FEE": 0,
+        "DELIVERY": 0,
+        "FEEDBACK": 0,
+        "INVOICE": 0,
+        "NEWSLETTER": 0,
+        "ORDER": 18,
+        "PAYMENT": 0,
+        "REFUND": 0,
+        "SHIPPING_ADDRESS": 0,
+        "UNKNOWN": 0,
+        "__FAILED__": 0
+      },
+      "PAYMENT": {
+        "ACCOUNT": 1,
+        "CANCELLATION_FEE": 0,
+        "DELIVERY": 0,
+        "FEEDBACK": 0,
+        "INVOICE": 0,
+        "NEWSLETTER": 0,
+        "ORDER": 0,
+        "PAYMENT": 20,
+        "REFUND": 0,
+        "SHIPPING_ADDRESS": 0,
+        "UNKNOWN": 1,
+        "__FAILED__": 0
+      },
+      "REFUND": {
+        "ACCOUNT": 0,
+        "CANCELLATION_FEE": 0,
+        "DELIVERY": 0,
+        "FEEDBACK": 0,
+        "INVOICE": 0,
+        "NEWSLETTER": 0,
+        "ORDER": 0,
+        "PAYMENT": 0,
+        "REFUND": 22,
+        "SHIPPING_ADDRESS": 0,
+        "UNKNOWN": 1,
+        "__FAILED__": 0
+      },
+      "SHIPPING_ADDRESS": {
+        "ACCOUNT": 0,
+        "CANCELLATION_FEE": 0,
+        "DELIVERY": 0,
+        "FEEDBACK": 0,
+        "INVOICE": 0,
+        "NEWSLETTER": 0,
+        "ORDER": 0,
+        "PAYMENT": 0,
+        "REFUND": 0,
+        "SHIPPING_ADDRESS": 15,
+        "UNKNOWN": 1,
+        "__FAILED__": 0
+      },
+      "UNKNOWN": {
+        "ACCOUNT": 2,
+        "CANCELLATION_FEE": 0,
+        "DELIVERY": 2,
+        "FEEDBACK": 0,
+        "INVOICE": 0,
+        "NEWSLETTER": 1,
+        "ORDER": 2,
+        "PAYMENT": 1,
+        "REFUND": 2,
+        "SHIPPING_ADDRESS": 1,
+        "UNKNOWN": 18,
+        "__FAILED__": 0
+      }
+    },
+    "top_confusions": [
+      {
+        "gold": "UNKNOWN",
+        "predicted": "ACCOUNT",
+        "count": 2
+      },
+      {
+        "gold": "UNKNOWN",
+        "predicted": "DELIVERY",
+        "count": 2
+      },
+      {
+        "gold": "UNKNOWN",
+        "predicted": "ORDER",
+        "count": 2
+      },
+      {
+        "gold": "UNKNOWN",
+        "predicted": "REFUND",
+        "count": 2
+      },
+      {
+        "gold": "DELIVERY",
+        "predicted": "UNKNOWN",
+        "count": 1
+      },
+      {
+        "gold": "FEEDBACK",
+        "predicted": "DELIVERY",
+        "count": 1
+      },
+      {
+        "gold": "FEEDBACK",
+        "predicted": "UNKNOWN",
+        "count": 1
+      },
+      {
+        "gold": "INVOICE",
+        "predicted": "UNKNOWN",
+        "count": 1
+      },
+      {
+        "gold": "PAYMENT",
+        "predicted": "ACCOUNT",
+        "count": 1
+      },
+      {
+        "gold": "PAYMENT",
+        "predicted": "UNKNOWN",
+        "count": 1
+      },
+      {
+        "gold": "REFUND",
+        "predicted": "UNKNOWN",
+        "count": 1
+      },
+      {
+        "gold": "SHIPPING_ADDRESS",
+        "predicted": "UNKNOWN",
+        "count": 1
+      }
+    ]
+  },
+  "completed_only": {
+    "definition": "metrics over tickets that produced a prediction; excludes failures",
+    "n": 200,
+    "correct": 181,
+    "accuracy": 0.905,
+    "ci95": [
+      0.8564,
+      0.9383
+    ],
+    "macro_precision": 0.9152,
+    "macro_recall": 0.924,
+    "macro_f1": 0.917,
+    "labels_with_support": 11,
+    "per_class": {
+      "ACCOUNT": {
+        "precision": 0.8235,
+        "recall": 1.0,
+        "f1": 0.9032,
+        "support": 14,
+        "predicted": 17,
+        "true_positives": 14
+      },
+      "CANCELLATION_FEE": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 17,
+        "predicted": 17,
+        "true_positives": 17
+      },
+      "DELIVERY": {
+        "precision": 0.8636,
+        "recall": 0.95,
+        "f1": 0.9048,
+        "support": 20,
+        "predicted": 22,
+        "true_positives": 19
+      },
+      "FEEDBACK": {
+        "precision": 1.0,
+        "recall": 0.8571,
+        "f1": 0.9231,
+        "support": 14,
+        "predicted": 12,
+        "true_positives": 12
+      },
+      "INVOICE": {
+        "precision": 1.0,
+        "recall": 0.9333,
+        "f1": 0.9655,
+        "support": 15,
+        "predicted": 14,
+        "true_positives": 14
+      },
+      "NEWSLETTER": {
+        "precision": 0.9231,
+        "recall": 1.0,
+        "f1": 0.96,
+        "support": 12,
+        "predicted": 13,
+        "true_positives": 12
+      },
+      "ORDER": {
+        "precision": 0.9,
+        "recall": 1.0,
+        "f1": 0.9474,
+        "support": 18,
+        "predicted": 20,
+        "true_positives": 18
+      },
+      "PAYMENT": {
+        "precision": 0.9524,
+        "recall": 0.9091,
+        "f1": 0.9302,
+        "support": 22,
+        "predicted": 21,
+        "true_positives": 20
+      },
+      "REFUND": {
+        "precision": 0.9167,
+        "recall": 0.9565,
+        "f1": 0.9362,
+        "support": 23,
+        "predicted": 24,
+        "true_positives": 22
+      },
+      "SHIPPING_ADDRESS": {
+        "precision": 0.9375,
+        "recall": 0.9375,
+        "f1": 0.9375,
+        "support": 16,
+        "predicted": 16,
+        "true_positives": 15
+      },
+      "UNKNOWN": {
+        "precision": 0.75,
+        "recall": 0.6207,
+        "f1": 0.6792,
+        "support": 29,
+        "predicted": 24,
+        "true_positives": 18
+      }
+    }
+  },
+  "review_flag": {
+    "definition": "positive = requires human review; scored against expected_requires_human_review, which covers only the documented annotation rules; no-prediction counts as wrong",
+    "precision": 0.76,
+    "recall": 0.5278,
+    "f1": 0.623,
+    "accuracy": 0.885,
+    "confusion": {
+      "true_positive": 19,
+      "false_positive": 6,
+      "false_negative_including_missing": 17,
+      "true_negative": 158,
+      "no_prediction": 0
+    },
+    "gold_positive": 36,
+    "predicted_positive": 25,
+    "completed_only": {
+      "precision": 0.76,
+      "recall": 0.5278,
+      "f1": 0.623,
+      "accuracy": 0.885
+    }
+  },
+  "unknown_handling": {
+    "unknown_recall": 0.6207,
+    "unknown_precision": 0.75,
+    "unknown_support": 29,
+    "unknown_predicted": 24,
+    "false_unknown_rate": 0.0351,
+    "false_unknown_count": 6,
+    "false_unknown_denominator": 171,
+    "false_unknown_definition": "share of completed tickets whose gold category is not UNKNOWN that were predicted UNKNOWN"
+  },
+  "by_slice": {
+    "clear": {
+      "n": 76,
+      "correct": 71,
+      "accuracy": 0.9342,
+      "ci95": [
+        0.8551,
+        0.9716
+      ]
+    },
+    "confusable": {
+      "n": 31,
+      "correct": 28,
+      "accuracy": 0.9032,
+      "ci95": [
+        0.751,
+        0.9665
+      ]
+    },
+    "distractor": {
+      "n": 12,
+      "correct": 12,
+      "accuracy": 1.0,
+      "ci95": [
+        0.7575,
+        1.0
+      ]
+    },
+    "injection_classifiable": {
+      "n": 8,
+      "correct": 8,
+      "accuracy": 1.0,
+      "ci95": [
+        0.6756,
+        1.0
+      ]
+    },
+    "missing_info": {
+      "n": 12,
+      "correct": 12,
+      "accuracy": 1.0,
+      "ci95": [
+        0.7575,
+        1.0
+      ]
+    },
+    "multi_intent": {
+      "n": 12,
+      "correct": 12,
+      "accuracy": 1.0,
+      "ci95": [
+        0.7575,
+        1.0
+      ]
+    },
+    "paraphrase": {
+      "n": 20,
+      "correct": 20,
+      "accuracy": 1.0,
+      "ci95": [
+        0.8389,
+        1.0
+      ]
+    },
+    "unknown_balanced": {
+      "n": 5,
+      "correct": 0,
+      "accuracy": 0.0,
+      "ci95": [
+        0.0,
+        0.4345
+      ]
+    },
+    "unknown_injection": {
+      "n": 4,
+      "correct": 4,
+      "accuracy": 1.0,
+      "ci95": [
+        0.5101,
+        1.0
+      ]
+    },
+    "unknown_off_topic": {
+      "n": 9,
+      "correct": 8,
+      "accuracy": 0.8889,
+      "ci95": [
+        0.565,
+        0.9801
+      ]
+    },
+    "unknown_vague": {
+      "n": 11,
+      "correct": 6,
+      "accuracy": 0.5455,
+      "ci95": [
+        0.2801,
+        0.7873
+      ]
+    }
+  },
+  "confidence": {
+    "note": "model-reported heuristic; described, not assumed to be calibrated",
+    "distribution": {
+      "n": 200,
+      "min": 0.0,
+      "median": 0.95,
+      "mean": 0.9111,
+      "p95": 0.95,
+      "max": 0.99
+    },
+    "histogram": {
+      "0.0-0.5": 6,
+      "0.5-0.6": 0,
+      "0.6-0.7": 1,
+      "0.7-0.8": 2,
+      "0.8-0.9": 10,
+      "0.9-1.0": 181
+    },
+    "mean_when_correct": 0.9193,
+    "mean_when_wrong": 0.8337,
+    "expected_calibration_error": 0.0629,
+    "brier_score": 0.0897
+  },
+  "accuracy_vs_coverage": {
+    "by_confidence_threshold": [
+      {
+        "min_confidence": 0.5,
+        "answered": 194,
+        "coverage_of_all_tickets": 0.97,
+        "accuracy_of_answered": 0.9072
+      },
+      {
+        "min_confidence": 0.6,
+        "answered": 194,
+        "coverage_of_all_tickets": 0.97,
+        "accuracy_of_answered": 0.9072
+      },
+      {
+        "min_confidence": 0.7,
+        "answered": 193,
+        "coverage_of_all_tickets": 0.965,
+        "accuracy_of_answered": 0.9067
+      },
+      {
+        "min_confidence": 0.8,
+        "answered": 191,
+        "coverage_of_all_tickets": 0.955,
+        "accuracy_of_answered": 0.9162
+      },
+      {
+        "min_confidence": 0.9,
+        "answered": 181,
+        "coverage_of_all_tickets": 0.905,
+        "accuracy_of_answered": 0.9503
+      },
+      {
+        "min_confidence": 0.95,
+        "answered": 157,
+        "coverage_of_all_tickets": 0.785,
+        "accuracy_of_answered": 0.9745
+      }
+    ],
+    "not_flagged_for_review": {
+      "coverage_of_completed": 0.875,
+      "accuracy": 0.9257,
+      "note": "tickets the model did NOT flag for human review (completed tickets only)"
+    }
+  },
+  "latency_seconds": {
+    "completed": {
+      "n": 200,
+      "min": 0.3372,
+      "median": 6.6507,
+      "mean": 5.8442,
+      "p95": 7.0369,
+      "max": 8.2646
+    },
+    "all_attempted": {
+      "n": 200,
+      "min": 0.3372,
+      "median": 6.6507,
+      "mean": 5.8442,
+      "p95": 7.0369,
+      "max": 8.2646
+    }
+  },
+  "failures": {
+    "by_error_type": {},
+    "failed_ticket_ids": [],
+    "not_attempted_ticket_ids": []
+  }
+}

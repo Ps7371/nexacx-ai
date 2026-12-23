@@ -1,0 +1,99 @@
+# Secrets (keep .env.example tracked)
+.env
+.env.*
+!.env.example
+
+# Virtual environments
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+*.whl
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Generated databases and artifacts
+*.sqlite
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+*.db
+data/vector_db/*
+data/checkpoints/*
+data/models/*
+!data/vector_db/.gitkeep
+!data/checkpoints/.gitkeep
+!data/models/.gitkeep
+
+# Downloaded model files
+*.safetensors
+*.bin
+*.onnx
+*.gguf
+*.pt
+*.pth
+.cache/
+huggingface/
+
+# Temporary / editor / OS files
+*.tmp
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Streamlit local secrets and per-user state (the committed .streamlit/config.toml has none)
+.streamlit/secrets.toml
+
+# Real screenshots are added by hand to docs/screenshots/ (see README); local capture scratch is not
+docs/screenshots/*.tmp
+
+# Example run data (demo SQLite databases, last-thread marker)
+examples/**/.demo_data/
+
+# Evaluation: ignore everything by default
+data/evaluation/*
+!data/evaluation/results/
+
+# Ignore every evaluation run by default
+data/evaluation/results/*
+!data/evaluation/results/triage_baseline_20261222T133612Z-ebf846ea/
+!data/evaluation/results/retrieval_eval_20261222T132849Z-fe67cb43/
+!data/evaluation/results/retrieval_agent_eval_20261223T124249Z-c0c04418/
+
+# Triage aggregate files only
+data/evaluation/results/triage_baseline_20261222T133612Z-ebf846ea/*
+!data/evaluation/results/triage_baseline_20261222T133612Z-ebf846ea/report.md
+!data/evaluation/results/triage_baseline_20261222T133612Z-ebf846ea/metrics_report.json
+!data/evaluation/results/triage_baseline_20261222T133612Z-ebf846ea/run_metadata.json
+
+# Retrieval aggregate files only
+data/evaluation/results/retrieval_eval_20261222T132849Z-fe67cb43/*
+!data/evaluation/results/retrieval_eval_20261222T132849Z-fe67cb43/README.md
+!data/evaluation/results/retrieval_eval_20261222T132849Z-fe67cb43/metrics.json
+!data/evaluation/results/retrieval_eval_20261222T132849Z-fe67cb43/run_metadata.json
+
+# Agent retrieval aggregate files only
+data/evaluation/results/retrieval_agent_eval_20261223T124249Z-c0c04418/*
+!data/evaluation/results/retrieval_agent_eval_20261223T124249Z-c0c04418/README.md
+!data/evaluation/results/retrieval_agent_eval_20261223T124249Z-c0c04418/metrics.json
+!data/evaluation/results/retrieval_agent_eval_20261223T124249Z-c0c04418/run_metadata.json
+
+# Local demonstration roadmap documents - not ready for public release
+Multi-Agent_Customer_Support_Demonstration_Roadmap.docx
+Multi-Agent_Customer_Support_Demonstration_Roadmap.pdf

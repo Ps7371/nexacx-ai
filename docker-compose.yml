@@ -1,0 +1,84 @@
+# Verified on Docker Desktop (Phase 6D): config, build, knowledge-base build, startup, health,
+# restart persistence, and one live invoice ticket (human review approved, kept across a restart).
+# Not verified in Docker: rejecting a review, more than one ticket, memory under load, arm64.
+#
+# Validate with `docker compose config -q` (quiet). A plain `docker compose config` prints the
+# resolved environment, which includes the API keys read from .env: do not paste its output.
+#
+# First start (one time): build the knowledge-base index into the shared volume. This downloads
+# the embedding model and needs internet:
+#   docker compose run --rm api customer-support kb build
+#
+# Then:
+#   docker compose up --build -d
+#   API docs:   http://localhost:8000/docs
+#   Dashboard:  http://localhost:8501
+#
+# Both ports are published on 127.0.0.1 only: neither the API nor the dashboard has authentication.
+# The dashboard container also gets ./data/evaluation/results as a read-only bind mount (see `ui`).
+# `docker compose down` keeps the three named volumes (index, ticket history, model cache);
+# `docker compose down -v` DELETES them.
+#
+# The real LLM key is read from a local .env (never copied into the image). Submitting a ticket
+# calls the configured provider and may cost money; the API refuses unless confirm_api_call=true.
+services:
+  api:
+    build: .
+    image: customer-support:local
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      CHECKPOINT_DB_PATH: /app/data/checkpoints/workflow.sqlite3
+      VECTOR_DB_DIR: /app/data/vector_db
+      MODEL_CACHE_DIR: /app/data/models
+      # Browser origin of the dashboard, only needed if a browser calls the API directly.
+      API_CORS_ORIGINS: ${API_CORS_ORIGINS:-}
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - vector_db:/app/data/vector_db
+      - checkpoints:/app/data/checkpoints
+      - models:/app/data/models
+
+  ui:
+    build: .
+    image: customer-support:local
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      SUPPORT_API_URL: http://api:8000
+    volumes:
+      # The Evaluation Results page reads the saved result files from here, read-only. Only the
+      # results folder is mounted (never all of data/evaluation) and nothing is copied into the
+      # image. create_host_path: false makes Compose fail instead of creating an empty folder in
+      # the project if ./data/evaluation/results does not exist.
+      - type: bind
+        source: ./data/evaluation/results
+        target: /app/data/evaluation/results
+        read_only: true
+        bind:
+          create_host_path: false
+    command:
+      - streamlit
+      - run
+      - frontend/streamlit_app.py
+      - --server.address=0.0.0.0
+      - --server.port=8501
+    ports:
+      - "127.0.0.1:8501:8501"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=4).status == 200 else 1)"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  vector_db:
+  checkpoints:
+  models:

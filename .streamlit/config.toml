@@ -1,0 +1,15 @@
+# Streamlit settings for the dashboard (run from the project root).
+[server]
+headless = true
+runOnSave = false
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "dark"
+primaryColor = "#7C8CFF"
+backgroundColor = "#0B0D12"
+secondaryBackgroundColor = "#11141B"
+textColor = "#E6E8EE"
+font = "sans serif"
