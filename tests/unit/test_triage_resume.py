@@ -6,6 +6,7 @@ import hashlib
 import json
 import re
 import shutil
+import subprocess
 from pathlib import Path
 from typing import Any
 
@@ -857,25 +858,35 @@ def test_resuming_the_real_run_on_a_copy_requests_exactly_the_missing_100(
 # --- version control --------------------------------------------------------------------------
 
 
-def test_raw_predictions_are_git_ignored_but_aggregate_reports_are_not() -> None:
-    patterns = [
-        line.strip()
-        for line in (DEFAULT_PROJECT_ROOT / ".gitignore").read_text(encoding="utf-8").splitlines()
-        if line.strip() and not line.startswith("#")
-    ]
+def test_raw_predictions_are_git_ignored_but_the_published_reports_are_not() -> None:
+    """Ask Git itself, so negation (``!``) rules in ``.gitignore`` are honoured.
+
+    Policy: everything under ``data/evaluation/`` is private unless whitelisted; only the aggregate
+    reports of the published runs (no ticket text) are allowed.
+    """
+    git = shutil.which("git")
+    if git is None or not (DEFAULT_PROJECT_ROOT / ".git").exists():
+        pytest.skip("not a Git checkout, so .gitignore cannot be evaluated")
 
     def ignored(path: str) -> bool:
-        return any(
-            re.fullmatch(p.replace(".", r"\.").replace("*", "[^/]*"), path) for p in patterns
+        result = subprocess.run(
+            [git, "check-ignore", "--quiet", "--", path],
+            cwd=DEFAULT_PROJECT_ROOT,
+            capture_output=True,
+            check=False,
         )
+        assert result.returncode in (0, 1), result.stderr  # 128 would mean Git itself failed
+        return result.returncode == 0
 
-    run = "data/evaluation/results/triage_baseline_20261220T152853Z-08d27cbe"
-    assert ignored(f"{run}/predictions.jsonl")
+    run = "data/evaluation/results/triage_baseline_20261222T133612Z-ebf846ea"
+    assert ignored(f"{run}/predictions.jsonl")  # raw per-ticket output stays local
     assert ignored(f"{run}/predictions.jsonl.tmp")
     for kept in ("report.md", "metrics_report.json", "run_metadata.json"):
-        assert not ignored(f"{run}/{kept}")
-    assert not ignored("data/evaluation/results/sanity_report.json")
-    assert not ignored("data/evaluation/triage_test_v1.jsonl")
+        assert not ignored(f"{run}/{kept}")  # the aggregate files are published
+    # private by default: the datasets and any run that is not whitelisted
+    assert ignored("data/evaluation/triage_test_v1.jsonl")
+    assert ignored("data/evaluation/results/triage_baseline_20261220T152853Z-08d27cbe/report.md")
+    assert ignored(".env")
 
 
 # --- command line -----------------------------------------------------------------------------
