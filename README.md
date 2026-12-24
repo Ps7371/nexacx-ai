@@ -100,23 +100,33 @@ The Streamlit dashboard has seven pages: **Dashboard**, **New Ticket**, **Sample
 </tr>
 <tr>
 <td width="50%">
+<img src="docs/screenshots/human-review-pending.png" alt="Human Review page with one pending review, the reason it needs review, the customer message and the draft under review">
+<br>
+<sub><b>Review queue.</b> A draft the verifier could not confirm, waiting for a person: why it needs review, the customer message, and the draft. Produced from a deliberately contrived ticket (see below).</sub>
+</td>
+<td width="50%">
 <img src="docs/screenshots/human-review-decision.png" alt="Ticket Result page for a ticket whose review was approved by a reviewer">
 <br>
 <sub><b>Review decision.</b> A draft the verifier flagged as REVIEW_REQUIRED, after a reviewer approved it. The decision is recorded; nothing is sent.</sub>
 </td>
+</tr>
+<tr>
 <td width="50%">
 <img src="docs/screenshots/history.png" alt="History page listing saved tickets">
 <br>
 <sub><b>History.</b> Every ticket saved in the checkpoint database, newest first, filterable by status.</sub>
 </td>
+<td width="50%"></td>
 </tr>
 </table>
 
 The screenshots were taken from the running application (Streamlit, FastAPI and the LangGraph workflow) on
 saved results of live runs. The ticket-result and evidence screenshots show a saved ticket from a live run;
 the review-decision screenshot shows the approved review from the Docker smoke test described under
-[Live validation](#live-validation). The queue view of the **Human Review** page is not pictured because no
-review was pending when the screenshots were taken, and the New Ticket form is shown filled in but not submitted.
+[Live validation](#live-validation). The review-queue screenshot comes from a separate live run on a
+**deliberately contrived ticket** (it demands a specific refund amount, a goodwill credit and a manager's name that
+no policy contains) so that the verifier would flag the draft; it is not a typical ticket. The review was left
+pending and nothing was decided. The New Ticket form is shown filled in but not submitted.
 
 ## System architecture
 
@@ -232,13 +242,15 @@ reliability. The automated test suite below is separate and uses fake models.
 | Streamlit → FastAPI → LangGraph (2026-12-23) | One invoice ticket submitted from the dashboard; all four agents ran live. | 4 LLM requests, all HTTP 200, 8,785 tokens, no retries. Triage `INVOICE` (confidence 0.97), retrieval `SUCCESS` (5 passages), draft `GENERATED`, verification `VERIFIED` (0 unsupported claims). |
 | Live human review (2026-12-23) | The verifier itself returned `REVIEW_REQUIRED` on a cancellation ticket; the review was rejected in the dashboard, then the API was restarted. | 4 LLM requests, 10,761 tokens. The rejection and its note were saved; the ticket was identical after the restart with no LLM request; approving or rejecting again returned HTTP 409. |
 | Docker, Docker Desktop on linux/amd64 (2026-12-23) | One invoice ticket through the containers, then `docker compose down` and `up`. | HTTP 201 in 26.6 s. Triage `INVOICE` (0.99), retrieval `SUCCESS`, verification `REVIEW_REQUIRED` (one blocking unsupported claim). The pending review survived the restart, was approved through the API with no LLM activity, and the approval survived another restart. |
+| Review queue, contrived ticket (2026-12-24) | One deliberately unreasonable refund ticket submitted through the API on a copy of the ticket database, to obtain a pending review for the screenshot. | All four agents ran live. Triage `REFUND` (0.97); verification `REVIEW_REQUIRED` (0 unsupported claims, 1 issue); the review appeared in the pending queue and was left undecided. The draft itself declined the unsupported requests. |
 
 **Gemini has never completed a ticket.** Both Gemini models tried returned HTTP 503 on the first request, so
 Gemini support is unproven end to end. An earlier `gpt-oss-20b` run through the application failed at
 verification with HTTP 400 (cause unconfirmed).
 
 **Not verified:** rejecting a review inside Docker, more than one ticket in Docker, memory use while a ticket
-runs, and arm64. A review requested by the real drafting agent is uncommon and cannot be triggered on demand.
+runs, and arm64. A review requested by the real verifier is uncommon on ordinary tickets, and it was not possible to
+trigger it on demand with a realistic message; the 2026-12-24 review needed a deliberately contrived one.
 
 ## Evaluation
 
